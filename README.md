@@ -64,4 +64,4 @@ This my personal dotfiles for my Arch Rice. Feel free to use.
 - Superfile theme: https://github.com/GV14982 | https://github.com/catppuccin
 - Waybar scripts: https://github.com/josean-dev/dev-environment-files
 - ASCII Art taken from here: https://emojicombos.com
-- Nerd icons: https://www.nerdfonts.com/cheat-sheet
+- NerdFont Icons: https://www.nerdfonts.com/cheat-sheet
