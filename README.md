@@ -2,10 +2,12 @@
 
 This my personal dotfiles for my Arch Rice. Feel free to use.
 
-### **Compatibility Notice ( ˶°ㅁ°) !!** 
-This rice is configured for a specific dual-monitor setup. 
+> **Compatibility Notice ( ˶°ㅁ°) !!** 
+>
+> This rice is configured for a specific dual-monitor setup. 
+> Some configuration files contain hardware- and environment-specific settings and may not work out of the box on other systems. Review the dependencies and adjust the configurations to match your hardware before applying them.
 
-Some configuration files contain hardware- and environment-specific settings and may not work out of the box on other systems. Review the dependencies and adjust the configurations to match your hardware before applying them.
+![Desktop](screenshots/2026-12-02_18-03.jpg)
 
 ## Environment ⊹ ࣪ ˖ ໒꒱
 
