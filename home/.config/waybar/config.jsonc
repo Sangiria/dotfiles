@@ -1,0 +1,158 @@
+// -*- mode: jsonc -*-
+{
+    // "layer": "top", // Waybar at top layer
+    // "position": "bottom", // Waybar position (top|bottom|left|right)
+    "height": 30, // Waybar height (to be removed for auto height)
+    // "width": 1280, // Waybar width
+    "spacing": 5, // Gaps between modules (4px)
+    // Choose the order of the modules
+    "modules-left": [
+        "sway/workspaces",
+        "sway/scratchpad",
+        "tray",
+        "group/media"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "network",
+        "group/volume",
+        "cpu",
+        "memory",
+        "temperature#cpu",
+        "temperature#gpu",
+        "sway/language",
+        "custom/notifications",
+    ],
+    "sway/mode": {
+        "format": "<span style=\"italic\">{}</span>"
+    },
+    "sway/scratchpad": {
+        "format": "{icon} {count}",
+        "show-empty": false,
+        "format-icons": ["", ""],
+        "tooltip": true,
+        "tooltip-format": "{app}: {title}"
+    },
+    "tray": {
+        // "icon-size": 21,
+        "spacing": 10
+        // "icons": {
+        //   "blueman": "bluetooth",
+        //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
+        // }
+    },
+    "clock": {
+        "format": "<span font='Symbols Nerd Font'>󰥔</span> {:%I:%M %p — %d %a %B %Y}",
+        "tooltip-format": "<span font='Noto Sans Mono 10'>{calendar}</span>",
+        "calendar": {
+            "format": {
+                "months":     "<span color='#686868'><b>{}</b></span>",
+                "days":       "<span color='#686868'><b>{}</b></span>",
+                "weekdays":   "<span color='#68bed8'><b>{}</b></span>",
+                "today":      "<span color='#68bed8'><b><u>{}</u></b></span>"
+            }
+        }
+    },
+    "cpu": {
+        "format": "<span font='Symbols Nerd Font'></span> {usage}%",
+        "tooltip": false
+    },
+    "memory": {
+        "format": "<span font='Symbols Nerd Font'></span> {}%",
+        "tooltip": false
+    },
+    "temperature#cpu": {
+        "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+        "input-filename": "temp1_input",
+        "critical-threshold": 80,
+        "format": "{icon}  {temperatureC}°C",
+        "format-icons": [
+            "", "", "", "",
+            "", "", "", "",
+            "󱩅", "󱩅", "󱩅",
+            "󱩅", "󱩅", "󱩅",
+            "", ""
+        ],
+        "interval": 10,
+        "tooltip-format": "CPU"
+    },
+    "temperature#gpu": {
+        "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:03.1/0000:06:00.0/0000:07:00.0/0000:08:00.0/hwmon",
+        "input-filename": "temp1_input",
+        "critical-threshold": 80,
+        "format": "{icon}  {temperatureC}°C",
+        "format-icons": [
+            "", "", "", "",
+            "", "", "", "",
+            "󱩅", "󱩅", "󱩅",
+            "󱩅", "󱩅", "󱩅",
+            "", ""
+        ],
+        "interval": 10,
+        "tooltip-format": "GPU"
+    },
+    "network": {
+        "format-ethernet": "<span font='Symbols Nerd Font'></span> {bandwidthUpBytes}   <span font='Symbols Nerd Font'></span> {bandwidthDownBytes}",
+        "format-wifi": "<span font='Symbols Nerd Font'></span> {bandwidthUpBytes}   <span font='Symbols Nerd Font'></span> {bandwidthDownBytes}",
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "format-linked": "<span font='Symbols Nerd Font'>󱛇</span>",
+        "format-disconnected": "<span font='Symbols Nerd Font'>󱚼</span>",
+        "interval": 1
+    },
+    "sway/language": {
+        "format": "<span font='Symbols Nerd Font'>󰌌</span> <span text_transform='uppercase'>{short}</span>",
+        "tooltip": false
+    },
+    "pulseaudio": {
+        "format": "<span font='Symbols Nerd Font'>󰕾</span>",
+        "format-muted": "<span font='Symbols Nerd Font'>󰝟</span>",
+        "scroll-step": 1,
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-click-right": "pavucontrol"
+    },
+    "custom/microphone": {
+        "exec": "bash -c 'pactl get-source-mute alsa_input.usb-FIFINE_683_Microphone_FIFINE_683_Microphone-00.analog-stereo | grep -q yes && echo \"󰍭\" || echo \"󰍬\"'",
+        "interval": 1,
+        "exec-on-event": true,
+        "on-click": "pactl set-source-mute alsa_input.usb-FIFINE_683_Microphone_FIFINE_683_Microphone-00.analog-stereo toggle",
+        "on-click-right": "pavucontrol",
+        "tooltip": false
+    },
+    "pulseaudio/slider": {
+        "min": 0,
+        "max": 100,
+        "orientation": "horizontal"
+    },
+    "group/volume": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/microphone",
+            "pulseaudio",
+            "pulseaudio/slider#output"
+        ]
+    },
+    "custom/notifications": {
+        "format": "<span font='Symbols Nerd Font'>󰎟</span>",
+        "tooltip": false,
+        "on-click": "swaync-client -t"
+    },
+    "group/media": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/media-animation",
+            "custom/media-now-playing"
+          ]
+        },
+    "custom/media-now-playing": {
+        "exec": "~/.config/waybar/custom_modules/media/media-now-playing.sh",
+        "escape": true,
+        "tooltip": false,
+        "on-click": "playerctl play-pause",
+    },
+    "custom/media-animation": {
+        "exec": "~/.config/waybar/custom_modules/media/media-animation.sh",
+        "tooltip": false,
+    },
+}

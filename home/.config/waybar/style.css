@@ -1,0 +1,193 @@
+* {
+    /* `otf-font-awesome` is required to be installed for icons */
+    font-family: Noto Sans, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+window#waybar {
+    background-color: rgb(104, 104, 104);
+    color: #ffffff;
+    transition-property: background-color;
+    transition-duration: .5s;
+    border-radius: 0;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+button {
+    /* Use box-shadow instead of border so the text isn't offset */
+    box-shadow: inset 0 -3px transparent;
+    /* Avoid rounded borders under each button name */
+    border: none;
+}
+
+#workspaces button,
+#workspaces button:hover,
+#workspaces button:focus,
+#workspaces button:active {
+    box-shadow: none;
+    text-shadow: none;
+    border: none;
+    outline: none;
+    background-image: none;
+}
+
+#workspaces button {
+    padding: 3px;
+    margin: 5px 0px 5px 5px;
+    background-color: transparent;
+    color: #ffffff;
+}
+
+#workspaces button:hover {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+#workspaces button.focused, #workspaces button.active {
+    background: #68bed8;
+    color: #686868;
+    font-weight: 700;
+}
+
+#workspaces button.urgent {
+    background-color: #eb4d4b;
+    color: white;
+}
+
+tooltip {
+    background-color: white;
+    border: none;
+}
+
+tooltip label {
+    color: #686868;
+    font-family: Noto Sans, sans-serif;
+    font-size: 14px;
+    text-shadow: none;
+    padding: 1px 2px;
+}
+
+#clock,
+#cpu,
+#memory,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#custom-microphone,
+#custom-notifications,
+#volume,
+#tray,
+#scratchpad,
+#language {
+    padding: 0 10px;
+    color: #686868;
+    background-color: #ffffff;
+    margin: 5px 0px 5px 0px;
+}
+
+#window,
+#workspaces {
+    margin: 0 4px;
+}
+
+/* If workspaces is the leftmost module, omit left margin */
+.modules-left > widget:first-child > #workspaces {
+    margin-left: 0;
+}
+
+/* If workspaces is the rightmost module, omit right margin */
+.modules-right > widget:last-child > #workspaces {
+    margin-right: 0;
+}
+
+#clock {
+    background-color: transparent;
+    color: white;
+}
+
+#custom-media-now-playing,
+#custom-media,
+#custom-media-animation {
+    background-color: transparent;
+    color: white;
+    margin-left: 10px;
+}
+
+@keyframes blink {
+    to {
+        background-color: #ffffff;
+        color: #000000;
+    }
+}
+
+label:focus {
+    background-color: #000000;
+}
+
+#pulseaudio {
+    font-size: 15px;
+    padding-left: 3px;
+}
+
+#custom-microphone {
+    font-size: 15px;
+    padding-left: 3px;
+}
+
+#pulseaudio-slider {
+    padding-left: 3px;
+    padding-right: 3px;
+}
+
+#pulseaudio-slider slider {
+    all: unset;
+    min-height: 0px;
+    min-width: 0px;
+    opacity: 0;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+#pulseaudio-slider trough {
+    min-height: 8px;
+    min-width: 75px;
+    border-radius: 5px;
+    background: #686868;
+}
+#pulseaudio-slider highlight {
+    min-width: 10px;
+    border-radius: 5px;
+    background: #68bed8;
+    border: none;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #eb4d4b;
+}
+
+#language {
+    padding: 0 5px;
+}
+
+#custom-notifications {
+    margin-right: 5px;
+}
+
+#scratchpad {
+    background: rgba(255, 255, 255, 0.5);
+    color: white;
+}
+
+#scratchpad.empty {
+	background-color: transparent;
+}

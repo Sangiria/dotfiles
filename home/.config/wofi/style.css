@@ -1,0 +1,44 @@
+window {
+    background-color: white;
+    font-size: 14px;
+    color: rgb(104, 104, 104);
+    font-family: "Noto Sans";
+    font-weight: 700;
+    border: 2px solid #68bed8;
+}
+
+#entry:selected {
+    background-color:  rgb(104, 104, 104);
+    border: none;
+    margin: 4px 0;
+    padding: 8px 12px;
+}
+
+#input {
+    border-radius: 0px;
+    color: rgb(104, 104, 104);
+}
+
+#input:focus {
+    outline: none;
+    box-shadow: none;
+    border: 1px solid #68bed8;
+}
+
+#outer-box {
+    padding: 12px;
+}
+
+#inner-box {
+    margin: 0;
+    padding: 8px;
+}
+
+#entry:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+#scroll scrollbar slider:active {
+    background-color: #68bed8;
+}

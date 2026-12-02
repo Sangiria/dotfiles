@@ -1,0 +1,16 @@
+output=$(swaymsg -t get_outputs -r |
+    jq -r '.[] | select(.focused) | .name')
+
+case "$output" in
+    DP-1)
+        screen=1
+        ;;
+    HDMI-A-1)
+        screen=0
+        ;;
+    *)
+        echo "Unknown output: $output" >&2
+        exit 1
+        ;;
+esac
+exec flameshot screen --number "$screen" --edit
